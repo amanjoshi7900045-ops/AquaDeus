@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.local-libs/
+shots/
+*.log
+.DS_Store

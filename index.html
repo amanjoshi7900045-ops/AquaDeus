@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AquaDeus: interactive 3D engineering visualisation of a compact torpedo-hull underwater remotely operated vehicle (provisional concept)."
+    />
+    <meta name="theme-color" content="#060a0f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%23081119'/%3E%3Cpath d='M22 5 37 13.5v17L22 39 7 30.5v-17L22 5Z' fill='none' stroke='%235cd9ff' stroke-width='2'/%3E%3Ccircle cx='22' cy='17' r='3' fill='%235cd9ff'/%3E%3Cpath d='M12 26c3.3 0 3.3-3 6.6-3s3.3 3 6.6 3 3.3-3 6.6-3' fill='none' stroke='%235cd9ff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>AquaDeus — Underwater ROV 3D Engineering Viewer</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <path d="M22 3.5 38 12.5v19L22 40.5 6 31.5v-19L22 3.5Z" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12.5 25.5c3.2 0 3.2-3.2 6.4-3.2s3.2 3.2 6.4 3.2 3.2-3.2 6.4-3.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              <circle cx="22" cy="16.3" r="2.6" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <h1>AQUADEUS</h1>
+              <span class="brand-rev">AD-ROV / REV A</span>
+            </div>
+            <p>Underwater Remotely Operated Vehicle</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="source-status" title="Based on the project brief and the AquaDeus Instructor Handbook (November 2026).">
+            <span class="source-status__dot" aria-hidden="true"></span>
+            <span class="source-status__copy">
+              <strong>Provisional concept</strong>
+              <small>Brief + instructor handbook</small>
+            </span>
+          </div>
+          <div class="header-chip" aria-hidden="true">3D ENGINEERING VIEWER</div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel panel-left" aria-label="Assembly and visibility">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Configuration</span>
+              <h2>Assembly</h2>
+            </div>
+            <span class="count-pill">11 PARTS</span>
+          </div>
+
+          <div class="part-list" id="partList" role="group" aria-label="ROV components"></div>
+
+          <div class="panel-subhead">
+            <span class="eyebrow">Visibility controls</span>
+            <button type="button" class="text-btn" id="showAllBtn">Show all</button>
+          </div>
+          <p class="list-help">Select a part to inspect it. Use the eye icon to hide or show it.</p>
+
+          <div class="source-note">
+            <span class="source-note__label">Source status</span>
+            <p>
+              Based on the project brief and the AquaDeus Instructor Handbook (Nov 2026). The handbook sets the training
+              baseline and safety rules, but gives no enclosure shape, verified dimensions or depth rating.
+            </p>
+            <p>Geometry, materials and placement are still provisional. Not validated for pressure, depth, thrust, buoyancy or mass.</p>
+          </div>
+        </aside>
+
+        <section class="viewport-shell" id="viewportShell" aria-label="Interactive 3D viewport">
+          <div id="viewport" aria-label="Interactive 3D model of the AquaDeus ROV"></div>
+
+          <div class="viewport-top">
+            <div class="viewport-id">
+              <span class="vp-label"><i aria-hidden="true"></i>3D VIEWPORT</span>
+              <span class="vp-state" id="viewState">ISOMETRIC · ASSEMBLED</span>
+            </div>
+            <div class="toggle-row" role="group" aria-label="Display options">
+              <button type="button" class="toggle-chip" data-flag="labels" aria-pressed="true" title="Component labels show in assembly view and pause in exploded view.">
+                <span class="led" aria-hidden="true"></span>Labels
+              </button>
+              <button type="button" class="toggle-chip" data-flag="cutaway" aria-pressed="false">
+                <span class="led" aria-hidden="true"></span>Cutaway
+              </button>
+              <button type="button" class="toggle-chip" data-flag="spin" aria-pressed="false">
+                <span class="led" aria-hidden="true"></span>Spin props
+              </button>
+            </div>
+          </div>
+
+          <div class="labels" id="labels" aria-label="Component labels"></div>
+
+          <div class="zoom-controls" role="group" aria-label="Zoom controls">
+            <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+            </button>
+            <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
+            </button>
+          </div>
+
+          <p class="viewport-hint" aria-hidden="true">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-DRAG TO PAN</p>
+
+          <div class="view-dock" role="toolbar" aria-label="View and assembly controls">
+            <div class="dock-group" role="group" aria-label="Assembly mode">
+              <button type="button" class="seg-btn" data-explode="0" aria-pressed="true">Assembly</button>
+              <button type="button" class="seg-btn" data-explode="1" aria-pressed="false">Exploded</button>
+            </div>
+            <span class="dock-divider" aria-hidden="true"></span>
+            <div class="dock-group" role="group" aria-label="Camera views">
+              <button type="button" class="view-btn" data-view="iso" aria-pressed="true">Iso</button>
+              <button type="button" class="view-btn" data-view="front" aria-pressed="false">Front</button>
+              <button type="button" class="view-btn" data-view="rear" aria-pressed="false">Rear</button>
+              <button type="button" class="view-btn" data-view="left" aria-pressed="false">Left</button>
+              <button type="button" class="view-btn" data-view="right" aria-pressed="false">Right</button>
+              <button type="button" class="view-btn" data-view="top" aria-pressed="false">Top</button>
+            </div>
+            <span class="dock-divider" aria-hidden="true"></span>
+            <button type="button" class="reset-btn" id="resetCameraBtn" title="Reset camera to the isometric view">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4.2 8.3A6.2 6.2 0 1 1 5 14.4" />
+                <path d="M4 4.2v4.2h4.2" />
+              </svg>
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <aside class="panel panel-right" aria-label="Component information and specifications">
+          <div id="inspector"></div>
+          <section class="spec-section" aria-label="Technical specification">
+            <div class="section-head">
+              <span class="eyebrow">Concept data</span>
+              <span class="section-meta">ALL VALUES PROVISIONAL</span>
+            </div>
+            <h2 class="section-title">Technical specification</h2>
+            <div class="spec-list" id="specList"></div>
+            <p class="spec-footnote">
+              The handbook confirms the three-thruster baseline and safety rules, but gives no verified hull geometry,
+              enclosure design or depth rating. Use this table as a presentation baseline, not as released engineering data.
+            </p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div id="loading" role="status" aria-live="polite">
+      <div class="loader-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none">
+          <path d="M22 3.5 38 12.5v19L22 40.5 6 31.5v-19L22 3.5Z" stroke="currentColor" stroke-width="1.4" />
+          <path d="M12.5 25.5c3.2 0 3.2-3.2 6.4-3.2s3.2 3.2 6.4 3.2 3.2-3.2 6.4-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="22" cy="16.3" r="2.6" fill="currentColor" />
+        </svg>
+      </div>
+      <p class="loader-title" id="loaderTitle">AQUADEUS</p>
+      <p class="loader-text" id="loaderText">ASSEMBLING TORPEDO CONCEPT MODEL</p>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+    </div>
+
+    <noscript>
+      <div class="noscript">This 3D viewer needs JavaScript. Enable JavaScript and reload the page.</div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
